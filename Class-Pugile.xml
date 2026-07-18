@@ -1,0 +1,928 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<!--
+  IL PUGILE — file di contenuto per Aurora Builder
+  ==================================================
+  Come usarlo:
+  1) Salva questo file come "Class-Pugile.xml" nella cartella
+     Documenti\5e Character Builder\custom\user
+  2) Riavvia Aurora Builder: la classe "Pugile" comparirà tra le classi disponibili.
+
+  Nota: alcuni id di competenza (skill/tool/arma) sono stati assegnati seguendo la
+  convenzione standard usata nel repository ufficiale (es. ID_PROFICIENCY_SKILL_ATHLETICS).
+  Se nella tua installazione risultano diversi, aprine uno dei file core (es. class-fighter.xml)
+  con un editor di testo e allinea gli id corrispondenti.
+-->
+<elements>
+
+  <info>
+    <name>Pugile</name>
+    <description>Classe homebrew: pugni nudi, coraggio e sette stili di combattimento (Fight Club).</description>
+    <update version="1.0.0">
+      <file name="Class-Pugile.xml" url="" />
+    </update>
+  </info>
+
+  <!-- ============================================================= -->
+  <!-- CLASSE: PUGILE                                                 -->
+  <!-- ============================================================= -->
+  <element name="Pugile" type="Class" source="Homebrew" id="ID_CUSTOM_CLASS_PUGILE">
+    <description>
+      <p>Nato dalla strada, dai ring clandestini o dalle palestre di periferia, il Pugile combatte a mani nude, affidandosi a nervi d'acciaio e a un coraggio che non conosce resa.</p>
+
+      <h5 class="caption">PUNTI FERITA</h5>
+      <ul class="unstyled">
+        <li><strong>Dado Vita:</strong> 1d8 per livello da Pugile</li>
+        <li><strong>Punti Ferita al 1° livello:</strong> 8 + il tuo modificatore di Costituzione</li>
+        <li><strong>PF ai livelli più alti:</strong> 1d8 (o 5) + il tuo modificatore di Costituzione per ogni livello da Pugile dopo il primo</li>
+      </ul>
+
+      <h5 class="caption">COMPETENZE</h5>
+      <ul class="unstyled mb">
+        <li><strong>Armatura:</strong> Armatura leggera</li>
+        <li><strong>Armi:</strong> Armi semplici, armi improvvisate, fruste, balestra a mano</li>
+        <li><strong>Strumenti:</strong> Uno a scelta tra Strumenti d'Artigiano, Set da Gioco o Attrezzi da Ladro</li>
+      </ul>
+      <ul class="unstyled">
+        <li><strong>Tiri Salvezza:</strong> Forza, Costituzione</li>
+        <li><strong>Abilità:</strong> Scegli due tra Acrobazia, Atletica, Inganno, Intimidire, Percezione, Rapidità di Mano e Furtività</li>
+      </ul>
+
+      <h5 class="caption">EQUIPAGGIAMENTO</h5>
+      <p>Inizi con il seguente equipaggiamento, oltre a quello fornito dal tuo background:</p>
+      <ul>
+        <li><i>(a)</i> armatura di pelle <i>oppure</i> <i>(b)</i> qualsiasi arma semplice</li>
+        <li><i>(a)</i> dotazione da avventuriero <i>oppure</i> <i>(b)</i> dotazione da esploratore</li>
+        <li><i>(a)</i> Strumenti da Artigiano, <i>(b)</i> Set da Gioco <i>oppure</i> <i>(c)</i> Attrezzi da Ladro</li>
+      </ul>
+
+      <h3>TRATTI DI CLASSE</h3>
+      <table class="class-features">
+        <thead>
+          <tr><td class="col-10">Livello</td><td>Bonus Competenza</td><td class="col-45 left">Caratteristiche</td><td>Dado Rissa</td><td>Punti Coraggio</td></tr>
+        </thead>
+        <tr><td>1</td><td>+2</td><td class="left">Rissa, Mento di Ferro</td><td>1d6</td><td>-</td></tr>
+        <tr><td>2</td><td>+2</td><td class="left">Coraggio, Ragazzo di Strada</td><td>1d6</td><td>2</td></tr>
+        <tr><td>3</td><td>+2</td><td class="left">Barcollo ma non Mollo, Fight Club</td><td>1d6</td><td>3</td></tr>
+        <tr><td>4</td><td>+2</td><td class="left">Aumento Punteggio Caratteristica</td><td>1d6</td><td>4</td></tr>
+        <tr><td>5</td><td>+3</td><td class="left">Attacco Extra, Gancio Largo</td><td>1d8</td><td>5</td></tr>
+        <tr><td>6</td><td>+3</td><td class="left">Pugni Infusi di Coraggio, beneficio Fight Club</td><td>1d8</td><td>6</td></tr>
+        <tr><td>7</td><td>+3</td><td class="left">Gioco di Gambe</td><td>1d8</td><td>7</td></tr>
+        <tr><td>8</td><td>+3</td><td class="left">Aumento Punteggio Caratteristica</td><td>1d8</td><td>8</td></tr>
+        <tr><td>9</td><td>+4</td><td class="left">A Terra, ma non Sconfitto</td><td>1d8</td><td>9</td></tr>
+        <tr><td>10</td><td>+4</td><td class="left">Scuola dei Pugni Duri</td><td>1d10</td><td>10</td></tr>
+        <tr><td>11</td><td>+4</td><td class="left">Beneficio Fight Club</td><td>1d10</td><td>11</td></tr>
+        <tr><td>12</td><td>+4</td><td class="left">Aumento Punteggio Caratteristica</td><td>1d10</td><td>12</td></tr>
+        <tr><td>13</td><td>+5</td><td class="left">Agitatore</td><td>1d10</td><td>13</td></tr>
+        <tr><td>14</td><td>+5</td><td class="left">Indistruttibile</td><td>1d10</td><td>14</td></tr>
+        <tr><td>15</td><td>+5</td><td class="left">Erculeo</td><td>1d10</td><td>15</td></tr>
+        <tr><td>16</td><td>+5</td><td class="left">Aumento Punteggio Caratteristica</td><td>1d12</td><td>16</td></tr>
+        <tr><td>17</td><td>+6</td><td class="left">Beneficio Fight Club</td><td>1d12</td><td>17</td></tr>
+        <tr><td>18</td><td>+6</td><td class="left">Spirito Combattivo</td><td>1d12</td><td>18</td></tr>
+        <tr><td>19</td><td>+6</td><td class="left">Aumento Punteggio Caratteristica</td><td>1d12</td><td>19</td></tr>
+        <tr><td>20</td><td>+6</td><td class="left">Forma Fisica Apicale</td><td>1d12</td><td>20</td></tr>
+      </table>
+
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_RISSA" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_MENTO_DI_FERRO" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_CORAGGIO" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_RAGAZZO_DI_STRADA" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_BARCOLLO_MA_NON_MOLLO" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_FIGHT_CLUB" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_ASI" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_ATTACCO_EXTRA" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_GANCIO_LARGO" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_PUGNI_INFUSI_DI_CORAGGIO" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_GIOCO_DI_GAMBE" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_A_TERRA_MA_NON_SCONFITTO" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_SCUOLA_DEI_PUGNI_DURI" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_AGITATORE" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_INDISTRUTTIBILE" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_ERCULEO" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_SPIRITO_COMBATTIVO" />
+      <div element="ID_CUSTOM_CLASS_FEATURE_PUGILE_FORMA_FISICA_APICALE" />
+    </description>
+
+    <sheet display="false">
+      <description>Combattente a mani nude che unisce rissa di strada e coraggio incrollabile.</description>
+    </sheet>
+
+    <setters>
+      <set name="short">Combattente a mani nude che unisce rissa di strada e coraggio incrollabile.</set>
+      <set name="hd">d8</set>
+    </setters>
+
+    <rules>
+      <grant type="Proficiency" id="ID_PROFICIENCY_ARMOR_PROFICIENCY_LIGHT_ARMOR" requirements="!ID_CUSTOM_MULTICLASS_PUGILE" />
+      <grant type="Proficiency" id="ID_PROFICIENCY_WEAPON_PROFICIENCY_SIMPLE_WEAPONS" requirements="!ID_CUSTOM_MULTICLASS_PUGILE" />
+      <grant type="Proficiency" id="ID_PROFICIENCY_SAVINGTHROW_STRENGTH" requirements="!ID_CUSTOM_MULTICLASS_PUGILE" />
+      <grant type="Proficiency" id="ID_PROFICIENCY_SAVINGTHROW_CONSTITUTION" requirements="!ID_CUSTOM_MULTICLASS_PUGILE" />
+      <select type="Proficiency" name="Competenza Abilità (Pugile)" number="2" supports="ID_PROFICIENCY_SKILL_ACROBATICS|ID_PROFICIENCY_SKILL_ATHLETICS|ID_PROFICIENCY_SKILL_DECEPTION|ID_PROFICIENCY_SKILL_INTIMIDATION|ID_PROFICIENCY_SKILL_PERCEPTION|ID_PROFICIENCY_SKILL_SLEIGHT_OF_HAND|ID_PROFICIENCY_SKILL_STEALTH" requirements="!ID_CUSTOM_MULTICLASS_PUGILE" />
+      <select type="Proficiency" name="Competenza Strumenti (Pugile)" number="1" supports="ID_PROFICIENCY_TOOL_ARTISANS_TOOLS|ID_PROFICIENCY_TOOL_GAMING_SET|ID_PROFICIENCY_TOOL_THIEVES_TOOLS" requirements="!ID_CUSTOM_MULTICLASS_PUGILE" />
+
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_RISSA" level="1" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_MENTO_DI_FERRO" level="1" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_CORAGGIO" level="2" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_RAGAZZO_DI_STRADA" level="2" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_BARCOLLO_MA_NON_MOLLO" level="3" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_FIGHT_CLUB" level="3" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ASI" level="4" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ATTACCO_EXTRA" level="5" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_GANCIO_LARGO" level="5" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_PUGNI_INFUSI_DI_CORAGGIO" level="6" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_GIOCO_DI_GAMBE" level="7" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ASI" level="8" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_A_TERRA_MA_NON_SCONFITTO" level="9" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_SCUOLA_DEI_PUGNI_DURI" level="10" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ASI" level="12" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_AGITATORE" level="13" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_INDISTRUTTIBILE" level="14" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ERCULEO" level="15" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ASI" level="16" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_SPIRITO_COMBATTIVO" level="18" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ASI" level="19" />
+      <grant type="Class Feature" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_FORMA_FISICA_APICALE" level="20" />
+
+      <!-- Dado Rissa: cresce con il livello, come il Dado Marziale del Monaco -->
+      <stat name="rissa:dado" value="6" level="1" />
+      <stat name="rissa:dado" value="8" level="5" />
+      <stat name="rissa:dado" value="10" level="11" />
+      <stat name="rissa:dado" value="12" level="17" />
+
+      <!-- Punti Coraggio: pari al livello da Pugile, disponibili dal livello 2 -->
+      <stat name="coraggio:max" value="2" level="2" />
+      <stat name="coraggio:max" value="1" level="3" />
+      <stat name="coraggio:max" value="1" level="4" />
+      <stat name="coraggio:max" value="1" level="5" />
+      <stat name="coraggio:max" value="1" level="6" />
+      <stat name="coraggio:max" value="1" level="7" />
+      <stat name="coraggio:max" value="1" level="8" />
+      <stat name="coraggio:max" value="1" level="9" />
+      <stat name="coraggio:max" value="1" level="10" />
+      <stat name="coraggio:max" value="1" level="11" />
+      <stat name="coraggio:max" value="1" level="12" />
+      <stat name="coraggio:max" value="1" level="13" />
+      <stat name="coraggio:max" value="1" level="14" />
+      <stat name="coraggio:max" value="1" level="15" />
+      <stat name="coraggio:max" value="1" level="16" />
+      <stat name="coraggio:max" value="1" level="17" />
+      <stat name="coraggio:max" value="1" level="18" />
+      <stat name="coraggio:max" value="1" level="19" />
+      <stat name="coraggio:max" value="1" level="20" />
+    </rules>
+
+    <multiclass id="ID_CUSTOM_MULTICLASS_PUGILE">
+      <prerequisite>Forza 13 e Costituzione 13</prerequisite>
+      <requirements>[str:13],[con:13]</requirements>
+      <setters>
+        <set name="multiclass proficiencies">Armatura leggera, un'arma semplice a scelta</set>
+      </setters>
+      <rules>
+        <grant type="Grants" id="ID_INTERNAL_GRANT_MULTICLASS" />
+      </rules>
+    </multiclass>
+  </element>
+
+  <!-- ============================================================= -->
+  <!-- TRATTI DI CLASSE BASE                                          -->
+  <!-- ============================================================= -->
+
+  <element name="Rissa" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_RISSA">
+    <description>
+      <p>Al livello 1, dopo anni di combattimenti guadagni competenza in combattimento senz'armi e nell'utilizzo di armi da pugile, che sono armi semplici in mischia senza la proprietà A Due Mani, fruste e armi improvvisate. Puoi non considerare la proprietà Versatile di un'arma quando la consideri arma da pugile.</p>
+      <p class="indent">Guadagni i seguenti benefici quando sei disarmato o con armi da pugile e stai indossando armatura leggera o nessuna armatura e non stai utilizzando uno scudo:</p>
+      <ul>
+        <li>Puoi tirare un d6 come dado danni al posto dei dadi danno normali del tuo colpo senz'armi o delle tue armi da pugile. Questo dado cambia con il tuo livello da Pugile.</li>
+        <li>Quando effettui un'Azione di Attacco tramite colpo senz'armi o arma da pugile nel tuo turno, puoi effettuare un attacco senz'armi aggiuntivo oppure afferrare come azione bonus.</li>
+      </ul>
+    </description>
+    <sheet>
+      <description usage="1D{{rissa:dado}}">al posto dei danni normali di colpi senz'armi/armi da pugile. Con l'Azione di Attacco, un attacco senz'armi aggiuntivo o una presa come azione bonus.</description>
+    </sheet>
+  </element>
+
+  <element name="Mento di Ferro" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_MENTO_DI_FERRO">
+    <description>
+      <p>Dal livello 1, puoi utilizzare Costituzione al posto di Destrezza per determinare la tua Classe Armatura mentre indossi armatura leggera o nessuna armatura e non stai utilizzando uno scudo.</p>
+    </description>
+    <sheet>
+      <description>Usa Costituzione al posto di Destrezza per la CA con armatura leggera/nessuna armatura e senza scudo.</description>
+    </sheet>
+  </element>
+
+  <element name="Coraggio" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_CORAGGIO">
+    <description>
+      <p>Dal livello 2, la tua confidenza in battaglia si esprime in Punti Coraggio, che aumentano in concomitanza con il tuo livello da Pugile. Riguadagni tutti i Punti Coraggio spesi dopo un riposo. Puoi spendere Punti Coraggio per attivare Tratti Coraggio; inizi conoscendo <i>Tenersi Forte</i>, <i>Il Buon Vecchio Uno-Due</i> e <i>Mordi e Fuggi</i>.</p>
+      <p class="indent"><strong><em>Tenersi Forte.</em></strong> Azione bonus + 1 Punto Coraggio: guadagni punti ferita temporanei pari al tuo Dado Rissa + il tuo livello da Pugile + il tuo modificatore di Costituzione.</p>
+      <p class="indent"><strong><em>Il Buon Vecchio Uno-Due.</em></strong> Immediatamente dopo l'Azione di Attacco, azione bonus + 1 Punto Coraggio: effettui due attacchi senz'armi aggiuntivi.</p>
+      <p class="indent"><strong><em>Mordi e Fuggi.</em></strong> Azione bonus + 1 Punto Coraggio: usi l'azione di Scatto o spingi l'avversario.</p>
+    </description>
+    <sheet>
+      <description usage="{{coraggio:max}}/Riposo">Punti Coraggio da spendere sui Tratti Coraggio: Tenersi Forte, Il Buon Vecchio Uno-Due, Mordi e Fuggi.</description>
+    </sheet>
+    <rules>
+      <stat name="coraggio:max" value="2" bonus="calculation" />
+    </rules>
+  </element>
+
+  <element name="Ragazzo di Strada" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_RAGAZZO_DI_STRADA">
+    <description>
+      <p>Dal livello 2, spendere 8 ore in uno stabilimento ti permette di conoscere tutte le località pubbliche del posto come se fossi nato e cresciuto lì. Non puoi perderti tramite mezzi non magici entro i confini della città.</p>
+    </description>
+    <sheet>
+      <description>Dopo 8 ore in uno stabilimento, conosci tutte le località pubbliche della città e non puoi perderti al suo interno con mezzi non magici.</description>
+    </sheet>
+  </element>
+
+  <element name="Barcollo ma non Mollo" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_BARCOLLO_MA_NON_MOLLO">
+    <description>
+      <p>Dal livello 3, quando subisci danni che ti portano a metà della tua vita massima o meno, puoi usare la tua reazione per guadagnare punti ferita temporanei pari al tuo livello da Pugile + il tuo modificatore di Costituzione, e riguadagni i Punti Coraggio spesi. Puoi utilizzare questo tratto una volta per riposo.</p>
+    </description>
+    <sheet action="Reazione">
+      <description usage="1/Riposo">Quando subisci danni che ti portano a metà vita o meno: guadagni PF temporanei pari a livello + mod. Costituzione e riguadagni i Punti Coraggio spesi.</description>
+    </sheet>
+  </element>
+
+  <element name="Fight Club" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_FIGHT_CLUB">
+    <description>
+      <p>Dal livello 3, scegli un Fight Club che meglio rappresenta il tuo stile: Arena Royale, Segugi Colossali, Cane &amp; Lupo, Piscio &amp; Aceto, il Cerchio Quadrato, la Dolce Scienza o Whiskey Pugno. Il tuo Fight Club ti fornisce benefici ai livelli 3, 6, 11 e 17.</p>
+    </description>
+    <sheet display="false" />
+    <rules>
+      <select type="Archetype" name="Fight Club" supports="Fight Club" level="3" />
+    </rules>
+  </element>
+
+  <element name="Aumento Punteggio Caratteristica" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ASI">
+    <compendium display="false" />
+    <description>
+      <p>Ai livelli 4, 8, 12, 16 e 19, puoi aumentare un punteggio di caratteristica a tua scelta di 2, oppure due punteggi di caratteristica a tua scelta di 1 ciascuno. Non puoi aumentare un punteggio oltre 20 con questo tratto.</p>
+    </description>
+    <sheet display="false" />
+    <rules>
+      <select type="Class Feature" name="Opzione di Miglioramento (Pugile 4)" supports="Improvement Option,Pugile,4" level="4" />
+      <select type="Class Feature" name="Opzione di Miglioramento (Pugile 8)" supports="Improvement Option,Pugile,8" level="8" />
+      <select type="Class Feature" name="Opzione di Miglioramento (Pugile 12)" supports="Improvement Option,Pugile,12" level="12" />
+      <select type="Class Feature" name="Opzione di Miglioramento (Pugile 16)" supports="Improvement Option,Pugile,16" level="16" />
+      <select type="Class Feature" name="Opzione di Miglioramento (Pugile 19)" supports="Improvement Option,Pugile,19" level="19" />
+    </rules>
+  </element>
+
+  <element name="Resilienza" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_RESILIENZA">
+    <description>
+      <p>Dal livello 4, spendendo un'azione bonus, guadagni resistenza ai danni contundenti, taglienti e perforanti per un minuto. Alla fine di questo minuto guadagni un livello di affaticamento.</p>
+    </description>
+    <sheet action="Azione Bonus">
+      <description>Per un minuto guadagni resistenza a danni contundenti, taglienti e perforanti; al termine guadagni un livello di affaticamento.</description>
+    </sheet>
+  </element>
+
+  <element name="Attacco Extra" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ATTACCO_EXTRA">
+    <description>
+      <p>Dal livello 5 puoi attaccare due volte, al posto di una, quando intraprendi la tua Azione di Attacco.</p>
+    </description>
+    <sheet>
+      <description>Attacchi due volte, invece di una, con l'Azione di Attacco.</description>
+    </sheet>
+    <rules>
+      <stat name="extra attack:count" value="2" level="5" bonus="extra attack" />
+    </rules>
+  </element>
+
+  <element name="Gancio Largo" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_GANCIO_LARGO">
+    <description>
+      <p>Dal livello 5, prima di effettuare un tiro per colpire disarmato o con armi da pugile che non abbia già svantaggio, puoi dichiarare di star effettuando un movimento largo. Tutti i tiri per colpire fino alla fine di questo turno sono effettuati con svantaggio ma, se colpisci, infliggi il massimo dei danni (non critici di base).</p>
+    </description>
+    <sheet>
+      <description>Prima di un tiro per colpire senz'armi/arma da pugile: tutti i tiri per colpire di questo turno hanno svantaggio, ma se colpisci infliggi il massimo dei danni.</description>
+    </sheet>
+  </element>
+
+  <element name="Pugni Infusi di Coraggio" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_PUGNI_INFUSI_DI_CORAGGIO">
+    <description>
+      <p>Dal livello 6, i tuoi colpi senz'armi contano come magici ai fini del superamento di resistenze e immunità ad attacchi e danni non magici.</p>
+    </description>
+    <sheet>
+      <description>I tuoi colpi senz'armi contano come magici ai fini di resistenze/immunità.</description>
+    </sheet>
+  </element>
+
+  <element name="Gioco di Gambe" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_GIOCO_DI_GAMBE">
+    <description>
+      <p>Dal livello 7, guadagni competenza nei Tiri Salvezza su Destrezza.</p>
+    </description>
+    <sheet>
+      <description>Competenza nei Tiri Salvezza su Destrezza.</description>
+    </sheet>
+    <rules>
+      <grant type="Proficiency" id="ID_PROFICIENCY_SAVINGTHROW_DEXTERITY" level="7" />
+    </rules>
+  </element>
+
+  <element name="A Terra, ma non Sconfitto" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_A_TERRA_MA_NON_SCONFITTO">
+    <description>
+      <p>Dal livello 9, quando utilizzi Barcollo ma non Mollo puoi utilizzare anche questo tratto. Se lo fai, aggiungi il bonus competenza ai tuoi danni di colpi senz'armi o armi da pugile per un minuto. Puoi utilizzare di nuovo questo tratto dopo un riposo lungo.</p>
+    </description>
+    <sheet action="Reazione">
+      <description usage="1/Riposo Lungo">Con Barcollo ma non Mollo: per un minuto aggiungi il bonus competenza ai danni di colpi senz'armi/arma da pugile.</description>
+    </sheet>
+  </element>
+
+  <element name="Scuola dei Pugni Duri" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_SCUOLA_DEI_PUGNI_DURI">
+    <description>
+      <p>Dal livello 10, guadagni resistenza ai danni psichici e vantaggio ai Tiri Salvezza contro effetti che ti renderebbero stordito o privo di sensi.</p>
+    </description>
+    <sheet>
+      <description>Resistenza ai danni psichici; vantaggio ai TS contro stordimento/incoscienza.</description>
+    </sheet>
+  </element>
+
+  <element name="Agitatore" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_AGITATORE">
+    <description>
+      <p>Dal livello 13, una volta che hai riposato in uno stabilimento guadagni vantaggio su tutti i tiri di Intimidire e Persuasione contro la popolazione locale.</p>
+    </description>
+    <sheet>
+      <description>Dopo un riposo in uno stabilimento: vantaggio su Intimidire e Persuasione verso la popolazione locale.</description>
+    </sheet>
+  </element>
+
+  <element name="Indistruttibile" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_INDISTRUTTIBILE">
+    <description>
+      <p>Dal livello 14, guadagni vantaggio sui Tiri Salvezza su Forza, Destrezza e Costituzione. Inoltre, quando fallisci un tiro salvezza puoi spendere un Punto Coraggio per ritirare e tenere il nuovo risultato.</p>
+    </description>
+    <sheet>
+      <description>Vantaggio sui TS su Forza, Destrezza e Costituzione. Se fallisci un TS, spendi 1 Punto Coraggio per ritirare.</description>
+    </sheet>
+  </element>
+
+  <element name="Erculeo" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_ERCULEO">
+    <description>
+      <p>Dal livello 15, la tua capacità di carico è raddoppiata e i tuoi colpi con armi senz'armi o a mani nude infliggono il doppio dei danni agli oggetti inanimati. La tua distanza di salto da fermo è pari alla tua distanza di salto in corsa.</p>
+    </description>
+    <sheet>
+      <description>Capacità di carico raddoppiata; doppio danno agli oggetti inanimati con colpi senz'armi; salto da fermo pari al salto in corsa.</description>
+    </sheet>
+  </element>
+
+  <element name="Spirito Combattivo" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_SPIRITO_COMBATTIVO">
+    <description>
+      <p>Dal livello 18, quando hai 4 livelli di affaticamento o meno e sei ridotto a 0 punti ferita, riguadagni metà dei tuoi punti ferita massimi, metà dei tuoi Punti Coraggio e un livello di affaticamento. Puoi usare questo tratto una volta per riposo lungo.</p>
+    </description>
+    <sheet>
+      <description usage="1/Riposo Lungo">Con 4 livelli di affaticamento o meno, se sei ridotto a 0 PF: riguadagni metà PF massimi, metà Punti Coraggio e un livello di affaticamento.</description>
+    </sheet>
+  </element>
+
+  <element name="Forma Fisica Apicale" type="Class Feature" source="Homebrew" id="ID_CUSTOM_CLASS_FEATURE_PUGILE_FORMA_FISICA_APICALE">
+    <description>
+      <p>Dal livello 20, i tuoi punteggi di Forza e Costituzione aumentano di 2, fino a un massimo di 22. Inoltre, quando effettui un riposo lungo, recuperi due livelli di affaticamento al posto di uno e riguadagni tutti i tuoi dadi vita spesi al posto della metà di questi.</p>
+    </description>
+    <sheet display="false">
+      <description>Forza e Costituzione +2 (max 22). Riposo lungo: recuperi 2 livelli di affaticamento e tutti i dadi vita spesi.</description>
+    </sheet>
+    <rules>
+      <stat name="strength" value="2" />
+      <stat name="constitution" value="2" />
+      <stat name="strength:max" value="2" />
+      <stat name="constitution:max" value="2" />
+    </rules>
+  </element>
+
+  <!-- ============================================================= -->
+  <!-- FIGHT CLUB: ARENA ROYALE                                       -->
+  <!-- ============================================================= -->
+  <element name="Arena Royale" type="Archetype" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_PUGILE_ARENA_ROYALE">
+    <supports>Fight Club</supports>
+    <description>
+      <p>Pugili incentrati sulla teatralità e sulla propria reputazione.</p>
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_BONUS_COMPETENZA" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_PERSONA_LIBRE" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_LAVORARE_CON_IL_PUBBLICO" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_VOLARE_ALTO" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_MOSSA_FINALE" />
+    </description>
+    <sheet display="false">
+      <description>Teatralità e reputazione sul ring: un alter ego, la folla, e una mossa finale leggendaria.</description>
+    </sheet>
+    <rules>
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_BONUS_COMPETENZA" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_PERSONA_LIBRE" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_LAVORARE_CON_IL_PUBBLICO" level="6" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_VOLARE_ALTO" level="11" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_MOSSA_FINALE" level="17" />
+    </rules>
+  </element>
+
+  <element name="Bonus Competenza (Arena Royale)" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_BONUS_COMPETENZA">
+    <description>
+      <p>Da quando scegli questo Fight Club, guadagni competenza in Intrattenere. Se già la possiedi, puoi scegliere tra Intimidire e Persuasione.</p>
+    </description>
+    <sheet>
+      <description>Competenza in Intrattenere (o Intimidire/Persuasione se già competente).</description>
+    </sheet>
+  </element>
+
+  <element name="Persona Libre" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_PERSONA_LIBRE">
+    <description>
+      <p>Dal livello 3, puoi creare un alter ego che adotti tramite un'azione bonus, con un nome e un forte segno di riconoscimento (una maschera, un mantello, ecc.). Finché non lo riveli o nessuno ti vede adottarlo, per quella creatura siete due persone separate.</p>
+      <p class="indent">Hai Punti Ego pari a 3 + il tuo modificatore di Carisma (minimo 1), utilizzabili al posto dei Punti Coraggio. Inoltre, prima di un tiro su Carisma, puoi spendere un Punto Ego per aggiungere il modificatore di Forza al risultato. Riguadagni tutti i Punti Ego dopo un riposo lungo.</p>
+    </description>
+    <sheet>
+      <description usage="{{ego:max}}/Riposo Lungo">Alter ego con azione bonus; Punti Ego utilizzabili come Punti Coraggio, o per aggiungere il mod. Forza a un tiro su Carisma.</description>
+    </sheet>
+    <rules>
+      <stat name="ego:max:base" value="3" />
+      <stat name="ego:max:carisma" value="charisma:modifier" />
+      <stat name="ego:max" value="ego:max:base" />
+      <stat name="ego:max" value="ego:max:carisma" />
+    </rules>
+  </element>
+
+  <element name="Lavorare con il Pubblico" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_LAVORARE_CON_IL_PUBBLICO">
+    <description>
+      <p>Dal livello 6, mentre sei il tuo alter ego, puoi usare la tua azione per instillare paura o adorazione negli altri. Le creature entro 9 m che ti possono vedere devono superare un Tiro Salvezza su Saggezza (CD 8 + Competenza + modificatore Forza) o essere affascinate/impaurite per un minuto, ripetendo il tiro ogni volta che subiscono danni da te o dai tuoi alleati. Puoi usare questo tratto una volta per riposo lungo.</p>
+    </description>
+    <sheet action="Azione" usage="1/Riposo Lungo">
+      <description>Come alter ego: le creature entro 9 m fanno un TS su Saggezza (CD 8 + Competenza + mod. Forza) o sono affascinate/impaurite per un minuto.</description>
+    </sheet>
+  </element>
+
+  <element name="Volare Alto" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_VOLARE_ALTO">
+    <description>
+      <p>Dal livello 11, la tua velocità di movimento base aumenta di 3 m, la tua distanza di salto è raddoppiata e puoi usare l'azione bonus nel tuo turno per effettuare l'azione di Scatto.</p>
+    </description>
+    <sheet>
+      <description>Velocità +3 m, salto raddoppiato, Scatto come azione bonus.</description>
+    </sheet>
+    <rules>
+      <stat name="speed" value="3" />
+    </rules>
+  </element>
+
+  <element name="Mossa Finale" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_ARENA_ROYALE_MOSSA_FINALE">
+    <description>
+      <p>Dal livello 17, crei una mossa finale (con nome e descrizione) utilizzabile come alter ego al posto di uno dei tuoi attacchi nel turno. Salti in qualsiasi direzione fino alla tua velocità di movimento, effettui un tiro per colpire con vantaggio verso una creatura a portata e, se colpisci, l'attacco conta come critico e la creatura è stordita fino alla fine del tuo prossimo turno. Se colpisci, devi spendere un riposo lungo per riutilizzare questa mossa; se manchi il bersaglio, puoi riutilizzarla dopo un minuto.</p>
+    </description>
+    <sheet>
+      <description>Mossa finale come alter ego: salto, tiro per colpire con vantaggio, critico automatico e stordimento se colpisci.</description>
+    </sheet>
+  </element>
+
+  <!-- ============================================================= -->
+  <!-- FIGHT CLUB: SEGUGI COLOSSALI                                   -->
+  <!-- ============================================================= -->
+  <element name="Segugi Colossali" type="Archetype" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_PUGILE_SEGUGI_COLOSSALI">
+    <supports>Fight Club</supports>
+    <description>
+      <p>Pugili molto improntati sull'essere pieni conoscitori della città in cui vivono.</p>
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_SEMPRE_VIGILE" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_DETECTIVE" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_SCAVA_COME_UN_SEGUGIO" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_CUORE_DELLA_CITTA" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_OCCHI_APERTI" />
+    </description>
+    <sheet display="false">
+      <description>Investigatori nati: conoscono la città come le proprie tasche.</description>
+    </sheet>
+    <rules>
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_SEMPRE_VIGILE" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_DETECTIVE" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_SCAVA_COME_UN_SEGUGIO" level="6" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_CUORE_DELLA_CITTA" level="11" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_OCCHI_APERTI" level="17" />
+    </rules>
+  </element>
+
+  <element name="Sempre Vigile" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_SEMPRE_VIGILE">
+    <description>
+      <p>Dal livello 3, ottieni vantaggio sui tiri per l'iniziativa. Durante il primo round di combattimento, hai vantaggio nei tiri per colpire verso chi non ha ancora agito.</p>
+    </description>
+    <sheet>
+      <description>Vantaggio sull'iniziativa; primo round: vantaggio contro chi non ha ancora agito.</description>
+    </sheet>
+  </element>
+
+  <element name="Detective" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_DETECTIVE">
+    <description>
+      <p>Dal livello 3, guadagni competenza in due tra Intuizione, Indagare o Percezione. Quando fai un check su una di queste abilità, puoi spendere un Punto Coraggio per avere vantaggio sul tiro.</p>
+    </description>
+    <sheet>
+      <description>Competenza in due tra Intuizione/Indagare/Percezione; spendi 1 Punto Coraggio per vantaggio su questi check.</description>
+    </sheet>
+    <rules>
+      <select type="Proficiency" name="Competenza Detective" number="2" supports="ID_PROFICIENCY_SKILL_INSIGHT|ID_PROFICIENCY_SKILL_INVESTIGATION|ID_PROFICIENCY_SKILL_PERCEPTION" />
+    </rules>
+  </element>
+
+  <element name="Scava come un Segugio" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_SCAVA_COME_UN_SEGUGIO">
+    <description>
+      <p>Dal livello 6, azione bonus + 2 Punti Coraggio: capisci le abitudini di una creatura entro 9 m. Per un minuto (o finché non cambi bersaglio), hai vantaggio sui tiri per colpire contro di essa e aggiungi la tua competenza alla CA solo contro i suoi attacchi.</p>
+    </description>
+    <sheet action="Azione Bonus">
+      <description>Vantaggio sui tiri per colpire e bonus competenza alla CA contro un bersaglio scelto, per un minuto.</description>
+    </sheet>
+  </element>
+
+  <element name="Cuore della Città" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_CUORE_DELLA_CITTA">
+    <description>
+      <p>Dal livello 11, riposando in uno stabilimento puoi decidere di sentirti a casa (perdi il precedente se ne scegli uno nuovo). Guadagni:</p>
+      <ul>
+        <li>Non puoi essere sorpreso; aggiungi il bonus competenza all'iniziativa</li>
+        <li>Scurovisione entro 36 m</li>
+        <li>Raddoppi la competenza sui check in Intuizione, Indagare e Percezione in cui sei competente</li>
+        <li>Fuori dal combattimento, ti muovi al doppio della velocità entro lo stabilimento</li>
+      </ul>
+    </description>
+    <sheet display="false">
+      <description>Nello stabilimento "di casa": non sorpreso, scurovisione 36 m, doppia competenza su Intuizione/Indagare/Percezione, doppia velocità fuori combattimento.</description>
+    </sheet>
+  </element>
+
+  <element name="Occhi Aperti" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_SEGUGI_OCCHI_APERTI">
+    <description>
+      <p>Dal livello 17, azione bonus + 1 Punto Coraggio: per un minuto hai vantaggio sui Tiri Salvezza contro l'essere assordato e/o accecato, e visione del vero entro 9 m.</p>
+    </description>
+    <sheet action="Azione Bonus">
+      <description>Per un minuto: vantaggio sui TS contro sordità/cecità e visione del vero entro 9 m.</description>
+    </sheet>
+  </element>
+
+  <!-- ============================================================= -->
+  <!-- FIGHT CLUB: CANE & LUPO                                        -->
+  <!-- ============================================================= -->
+  <element name="Cane &amp; Lupo" type="Archetype" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_PUGILE_CANE_LUPO">
+    <supports>Fight Club</supports>
+    <description>
+      <p>Pugile che ha trovato come compagno di vita un amico a quattro zampe.</p>
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_COMPETENZA_BONUS" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_MIGLIORE_AMICO" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_CANE_RABBIOSO" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_MORSO_ARCANINO" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_ATTACCO_COORDINATO" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_MIGLIORE_AMICO_DEL_CANE" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_META_CANE" />
+    </description>
+    <sheet display="false">
+      <description>Un cane compagno combatte al tuo fianco e cresce con te.</description>
+    </sheet>
+    <rules>
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_COMPETENZA_BONUS" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_MIGLIORE_AMICO" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_CANE_RABBIOSO" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_MORSO_ARCANINO" level="6" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_ATTACCO_COORDINATO" level="6" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_MIGLIORE_AMICO_DEL_CANE" level="11" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_META_CANE" level="17" />
+    </rules>
+  </element>
+
+  <element name="Competenza Bonus (Cane &amp; Lupo)" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_COMPETENZA_BONUS">
+    <description>
+      <p>Quando scegli questo Fight Club, guadagni competenza in Addestrare Animali. Se già competente, scegli tra Percezione o Sopravvivenza.</p>
+    </description>
+    <sheet>
+      <description>Competenza in Addestrare Animali (o Percezione/Sopravvivenza se già competente).</description>
+    </sheet>
+  </element>
+
+  <element name="Migliore Amico del Pugile" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_MIGLIORE_AMICO">
+    <description>
+      <p>Dal livello 3 guadagni un segugio compagno che combatte con te (usa il blocco statistiche del lupo). Aggiungi la tua competenza alla sua CA, ai Tiri Salvezza, ai tiri per colpire e ai tiri per i danni. Per ogni livello dopo il terzo, il segugio guadagna un d8 come dado vita e la vita aumenta di conseguenza.</p>
+      <p class="indent">Con un'azione bonus puoi comandargli l'azione di Attacco, Scatto, Disimpegno, Schivata o Aiuto in quel turno. Se sei incapacitato o non riceve comandi, il segugio difende sé stesso e te di propria iniziativa. Se muore, ne puoi ottenere un altro spendendo 8 ore con un altro cane.</p>
+    </description>
+    <sheet action="Azione Bonus">
+      <description>Comandi al tuo segugio: Attacco, Scatto, Disimpegno, Schivata o Aiuto. Il segugio usa la tua competenza per CA/TS/attacco/danni.</description>
+    </sheet>
+  </element>
+
+  <element name="Cane Rabbioso" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_CANE_RABBIOSO">
+    <description>
+      <p>Dal livello 3, condividi con il tuo cane certi Tratti Coraggio: con <i>Tenersi Forte</i> il cane guadagna gli stessi punti ferita temporanei; con <i>Il Buon Vecchio Uno-Due</i> il cane può effettuare uno dei due attacchi aggiuntivi al posto tuo; con <i>Mordi e Fuggi</i> il cane può scattare al posto tuo.</p>
+    </description>
+    <sheet display="false">
+      <description>Condividi Tenersi Forte, Il Buon Vecchio Uno-Due e Mordi e Fuggi con il tuo segugio.</description>
+    </sheet>
+  </element>
+
+  <element name="Morso Arcanino" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_MORSO_ARCANINO">
+    <description>
+      <p>Dal livello 6, il morso del tuo cane diventa magico ai fini del superamento di resistenze e immunità ad attacchi e danni non magici.</p>
+    </description>
+    <sheet>
+      <description>Il morso del cane conta come magico ai fini di resistenze/immunità.</description>
+    </sheet>
+  </element>
+
+  <element name="Attacco Coordinato" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_ATTACCO_COORDINATO">
+    <description>
+      <p>Dal livello 6, quando usi l'Azione di Attacco e il tuo cane può vederti, può usare la sua reazione per effettuare un attacco corpo a corpo.</p>
+    </description>
+    <sheet>
+      <description>Il tuo cane può usare la reazione per attaccare quando tu usi l'Azione di Attacco.</description>
+    </sheet>
+  </element>
+
+  <element name="Migliore Amico del Cane" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_MIGLIORE_AMICO_DEL_CANE">
+    <description>
+      <p>Dal livello 11, se una creatura ferisce il tuo cane, puoi usare la tua reazione per effettuare un tiro per colpire contro quella creatura, se a portata.</p>
+    </description>
+    <sheet action="Reazione">
+      <description>Se il tuo cane subisce danni, attacchi la creatura responsabile se a portata.</description>
+    </sheet>
+  </element>
+
+  <element name="Meta Cane" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CANE_LUPO_META_CANE">
+    <description>
+      <p>Dal livello 17, il tuo cane utilizza il blocco statistiche del Dire Wolf al posto di quello del lupo, ma la sua taglia rimane media. Le sue statistiche restano modificate secondo <i>Migliore Amico del Pugile</i>.</p>
+    </description>
+    <sheet>
+      <description>Il segugio usa il blocco statistiche del Dire Wolf (taglia media).</description>
+    </sheet>
+  </element>
+
+  <!-- ============================================================= -->
+  <!-- FIGHT CLUB: PISCIO & ACETO                                     -->
+  <!-- ============================================================= -->
+  <element name="Piscio &amp; Aceto" type="Archetype" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_PUGILE_PISCIO_ACETO">
+    <supports>Fight Club</supports>
+    <description>
+      <p>Pugili che provocano l'avversario e utilizzano trucchetti.</p>
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_BONUS_COMPETENZA" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_BOCCA_LARGA" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_GIOCO_SPORCO" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_MALEDIZIONE" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_LA_RUDE_ARTE" />
+    </description>
+    <sheet display="false">
+      <description>Provocazioni, insulti e trucchetti sporchi come vera arma da combattimento.</description>
+    </sheet>
+    <rules>
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_BONUS_COMPETENZA" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_BOCCA_LARGA" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_GIOCO_SPORCO" level="6" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_MALEDIZIONE" level="11" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_LA_RUDE_ARTE" level="17" />
+    </rules>
+  </element>
+
+  <element name="Bonus Competenza (Piscio &amp; Aceto)" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_BONUS_COMPETENZA">
+    <description>
+      <p>Dal momento in cui scegli questo Fight Club, ottieni competenza in Intimidire.</p>
+    </description>
+    <sheet>
+      <description>Competenza in Intimidire.</description>
+    </sheet>
+  </element>
+
+  <element name="Bocca Larga" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_BOCCA_LARGA">
+    <description>
+      <p>Dal livello 3, azione bonus: provochi una creatura entro 18 m che ti veda o senta. Fa un Tiro Salvezza su Saggezza (CD 8 + competenza + modificatore Carisma); se fallisce, subisce il tuo danno da Pugile + modificatore Carisma in danni psichici e ha svantaggio su qualsiasi tiro per colpire che non ti abbia come bersaglio, fino all'inizio del suo prossimo turno.</p>
+    </description>
+    <sheet action="Azione Bonus">
+      <description>Provochi una creatura entro 18 m: TS su Saggezza o subisce danni psichici e svantaggio sui tiri per colpire non rivolti a te.</description>
+    </sheet>
+  </element>
+
+  <element name="Gioco Sporco" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_GIOCO_SPORCO">
+    <description>
+      <p>Dal livello 6, impari dei trucchetti, ciascuno usabile una volta a riposo:</p>
+      <p class="indent"><strong><em>Schiacciatalloni.</em></strong> Quando fai danni con un colpo senz'armi, la creatura fa un TS su Destrezza: se fallisce, guadagni un Punto Coraggio e la sua velocità è dimezzata per un minuto.</p>
+      <p class="indent"><strong><em>Colpo Basso.</em></strong> Quando colpisci con un colpo senz'armi, la creatura fa un TS su Forza: se fallisce, guadagni un Punto Coraggio e il nemico va prono.</p>
+      <p class="indent"><strong><em>Sabbia Tascabile.</em></strong> Provi ad accecare una creatura entro 1,5 m: TS su Costituzione. Se fallisce, è accecata fino al suo prossimo turno e guadagni un Punto Coraggio.</p>
+    </description>
+    <sheet display="false" usage="1/Riposo per trucchetto">
+      <description>Trucchetti: Schiacciatalloni, Colpo Basso, Sabbia Tascabile.</description>
+    </sheet>
+  </element>
+
+  <element name="Maledizione" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_MALEDIZIONE">
+    <description>
+      <p>Dal livello 11, se fai un tiro su Intimidire puoi spendere la reazione e un Punto Coraggio per avere vantaggio sul tiro. Quando una creatura effettua un Tiro Salvezza contro un tuo tratto Piscio &amp; Aceto, puoi spendere 1 Punto Coraggio per imporre svantaggio.</p>
+    </description>
+    <sheet action="Reazione">
+      <description>Vantaggio su un tiro di Intimidire, o svantaggio su un TS di un bersaglio contro un tratto Piscio &amp; Aceto.</description>
+    </sheet>
+  </element>
+
+  <element name="La Rude Arte" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_PISCIO_ACETO_LA_RUDE_ARTE">
+    <description>
+      <p>Dal livello 17, quando utilizzi Bocca Larga, puoi scegliere un numero di creature entro 18 m pari al tuo livello in questa classe. Guadagni un Punto Coraggio (fino al tuo massimo) ogni volta che una creatura afflitta da questo insulto ti colpisce con un attacco prima dell'inizio del tuo prossimo turno. Puoi usare questo tratto una volta per riposo lungo.</p>
+    </description>
+    <sheet usage="1/Riposo Lungo">
+      <description>Bocca Larga colpisce più bersagli; guadagni Punti Coraggio quando ti attaccano.</description>
+    </sheet>
+  </element>
+
+  <!-- ============================================================= -->
+  <!-- FIGHT CLUB: IL CERCHIO QUADRATO                                -->
+  <!-- ============================================================= -->
+  <element name="Il Cerchio Quadrato" type="Archetype" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_PUGILE_CERCHIO_QUADRATO">
+    <supports>Fight Club</supports>
+    <description>
+      <p>Stile pugilistico basato sui grapple e sul combattere in spazi stretti.</p>
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_PRELIMINARI" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_SCUDO_DI_CARNE" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_PESIMASSIMI" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_CHIUSURA_PULITA" />
+    </description>
+    <sheet display="false">
+      <description>Maestri della presa: afferrare, immobilizzare e schiacciare.</description>
+    </sheet>
+    <rules>
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_PRELIMINARI" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_SCUDO_DI_CARNE" level="6" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_PESIMASSIMI" level="11" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_CHIUSURA_PULITA" level="17" />
+    </rules>
+  </element>
+
+  <element name="Preliminari" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_PRELIMINARI">
+    <description>
+      <p>Dal livello 3, guadagni i seguenti Tratti Coraggio aggiuntivi:</p>
+      <p class="indent"><strong><em>Chiusura a Pressione.</em></strong> Reazione + 1 Punto Coraggio: se una creatura rompe una tua presa, la forzi a ripetere il tiro tenendo il secondo risultato.</p>
+      <p class="indent"><strong><em>Presa Rapida.</em></strong> Reazione + 1 Punto Coraggio: al posto di un attacco di opportunità, effettui una presa sicura contro chi si muove provocandolo.</p>
+      <p class="indent"><strong><em>Al Tappeto.</em></strong> Azione bonus + 1 Punto Coraggio: tenti una presa contro una creatura a portata; se riesci, il bersaglio va prono.</p>
+    </description>
+    <sheet display="false">
+      <description>Nuovi Tratti Coraggio: Chiusura a Pressione, Presa Rapida, Al Tappeto.</description>
+    </sheet>
+  </element>
+
+  <element name="Scudo di Carne" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_SCUDO_DI_CARNE">
+    <description>
+      <p>Dal livello 6, quando afferri qualcuno, conti come dietro mezza copertura. Se un attacco ti manca mentre afferri una creatura, puoi usare la reazione e un Punto Coraggio per farlo colpire nuovamente contro la creatura che stai afferrando.</p>
+    </description>
+    <sheet action="Reazione">
+      <description>Mezza copertura mentre afferri; un attacco mancato può colpire invece la creatura afferrata.</description>
+    </sheet>
+  </element>
+
+  <element name="Pesimassimi" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_PESIMASSIMI">
+    <description>
+      <p>Dal livello 11, conti come di una taglia maggiore ai fini dell'afferrare una creatura. Inoltre puoi muoverti alla tua piena velocità quando trascini qualcuno della tua taglia o inferiore.</p>
+    </description>
+    <sheet>
+      <description>Taglia maggiore ai fini della presa; piena velocità trascinando una creatura afferrata.</description>
+    </sheet>
+  </element>
+
+  <element name="Chiusura Pulita" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_CERCHIO_QUADRATO_CHIUSURA_PULITA">
+    <description>
+      <p>Dal livello 17, hai piena maestria nell'afferrare: guadagni vantaggio su tutti i tiri contro una creatura che hai afferrato. Inoltre, un tiro per colpire senz'armi o con arma da pugile contro una creatura afferrata è critico anche con un risultato di 19.</p>
+    </description>
+    <sheet>
+      <description>Vantaggio su tutti i tiri contro una creatura afferrata; critico con 19 o 20 contro di essa.</description>
+    </sheet>
+  </element>
+
+  <!-- ============================================================= -->
+  <!-- FIGHT CLUB: LA DOLCE SCIENZA                                   -->
+  <!-- ============================================================= -->
+  <element name="La Dolce Scienza" type="Archetype" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_PUGILE_DOLCE_SCIENZA">
+    <supports>Fight Club</supports>
+    <description>
+      <p>Pugili che si sono specializzati in attacchi veloci e letali.</p>
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_CONTRATTACCO_A_CROCE" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_UNO_DUE_TRE_QUATTRO" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_VOLA_COME_UNA_FARFALLA" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_KNOCK_OUT" />
+    </description>
+    <sheet display="false">
+      <description>Precisione chirurgica: contrattacchi, combo e il colpo del KO.</description>
+    </sheet>
+    <rules>
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_CONTRATTACCO_A_CROCE" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_UNO_DUE_TRE_QUATTRO" level="6" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_VOLA_COME_UNA_FARFALLA" level="11" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_KNOCK_OUT" level="17" />
+    </rules>
+  </element>
+
+  <element name="Contrattacco a Croce" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_CONTRATTACCO_A_CROCE">
+    <description>
+      <p>Dal livello 3, reazione + 2 Punti Coraggio: riduci i danni di un attacco in mischia subito di 1d10 + modificatore Forza + livello da Pugile. Se riduci i danni a 0, puoi effettuare un colpo senz'armi o con arma da pugile contro quella creatura come parte della stessa reazione.</p>
+    </description>
+    <sheet action="Reazione">
+      <description>Riduci i danni di un attacco in mischia; se li azzeri, contrattacchi.</description>
+    </sheet>
+  </element>
+
+  <element name="Uno, Due, Tre, Quattro" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_UNO_DUE_TRE_QUATTRO">
+    <description>
+      <p>Dal livello 6, quando colpisci con entrambi gli attacchi aggiuntivi de Il Buon Vecchio Uno-Due, puoi spendere un Punto Coraggio ed effettuare un attacco ulteriore. Se colpisci, il bersaglio viene buttato prono e subisce i danni del tuo colpo senz'armi.</p>
+    </description>
+    <sheet>
+      <description>Con Il Buon Vecchio Uno-Due riuscito: un attacco ulteriore che, se colpisce, atterra il bersaglio.</description>
+    </sheet>
+  </element>
+
+  <element name="Vola come una Farfalla, Pungi come un'Ape" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_VOLA_COME_UNA_FARFALLA">
+    <description>
+      <p>Dal livello 11, quando riduci a 0 i danni e infliggi danni con il tuo Contrattacco a Croce, guadagni un Punto Coraggio.</p>
+    </description>
+    <sheet>
+      <description>Contrattacco a Croce riuscito: guadagni un Punto Coraggio.</description>
+    </sheet>
+  </element>
+
+  <element name="Knock Out" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_DOLCE_SCIENZA_KNOCK_OUT">
+    <description>
+      <p>Dal livello 17, quando colpisci con un colpo senz'armi o con arma da pugile, puoi spendere uno o più Punti Coraggio per tentare di stordire il bersaglio al posto di infliggere danno. Tiri 3d12 + 2d12 per ogni Punto Coraggio speso dopo il primo, aggiungendo il tuo livello da Pugile al risultato. Se il totale eguaglia o supera i punti ferita rimanenti del bersaglio, questo sviene per 10 minuti.</p>
+    </description>
+    <sheet>
+      <description>Colpo senz'armi/arma da pugile: tenti di stordire il bersaglio invece di fare danno (3d12 + 2d12 per Punto Coraggio oltre il primo + livello).</description>
+    </sheet>
+  </element>
+
+  <!-- ============================================================= -->
+  <!-- FIGHT CLUB: WHISKEY PUGNO                                      -->
+  <!-- ============================================================= -->
+  <element name="Whiskey Pugno" type="Archetype" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_PUGILE_WHISKEY_PUGNO">
+    <supports>Fight Club</supports>
+    <description>
+      <p>Pugile che trova la sua forza nell'alcol.</p>
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_BEVI_COME_UN_DEMONE" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_PESCE_NELL_ACQUA" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_AUTODISTILLAZIONE" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_POST_SBORNIA" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_BRUTTA_BEVUTA" />
+      <div element="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_MINOTAURO_IN_UNA_CRISTALLERIA" />
+    </description>
+    <sheet display="false">
+      <description>La forza si trova sul fondo di un bicchiere: bevute, frenesia alcolica e distruzione.</description>
+    </sheet>
+    <rules>
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_BEVI_COME_UN_DEMONE" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_PESCE_NELL_ACQUA" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_AUTODISTILLAZIONE" level="3" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_POST_SBORNIA" level="6" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_BRUTTA_BEVUTA" level="11" />
+      <grant type="Archetype Feature" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_MINOTAURO_IN_UNA_CRISTALLERIA" level="17" />
+    </rules>
+  </element>
+
+  <element name="Bevi come un Demone" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_BEVI_COME_UN_DEMONE">
+    <description>
+      <p>Dal livello 3, puoi bere una pozione o un'altra bevanda con qualsiasi azione bonus del tuo turno. Quando bevi una bevanda alcolica, puoi usare la tua reazione per attivare Barcollo ma non Mollo.</p>
+    </description>
+    <sheet>
+      <description>Bevi con qualunque azione bonus; bere alcolici può attivare Barcollo ma non Mollo come reazione.</description>
+    </sheet>
+  </element>
+
+  <element name="Pesce nell'Acqua" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_PESCE_NELL_ACQUA">
+    <description>
+      <p>Dal livello 3, quando bevi una bevanda alcolica puoi usare una reazione per guadagnare un Punto Coraggio. Puoi utilizzare questo tratto un numero di volte pari al tuo modificatore di Costituzione; riguadagni tutti gli utilizzi dopo un riposo lungo.</p>
+    </description>
+    <sheet action="Reazione" usage="{{pesce:count}}/Riposo Lungo">
+      <description>Bevendo alcolici: guadagni un Punto Coraggio.</description>
+    </sheet>
+    <rules>
+      <stat name="pesce:count" value="constitution:modifier" />
+    </rules>
+  </element>
+
+  <element name="Autodistillazione" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_AUTODISTILLAZIONE">
+    <description>
+      <p>Dal livello 3, guadagni competenza nelle scorte da birraio. Quando finisci un riposo, puoi usare erbe e acqua insieme agli strumenti da birraio per creare bevande alcoliche: 1d3 ogni riposo breve e 2d3 ogni riposo lungo.</p>
+    </description>
+    <sheet>
+      <description>Competenza scorte da birraio; crei 1d3 bevande alcoliche a riposo breve, 2d3 a riposo lungo.</description>
+    </sheet>
+    <rules>
+      <grant type="Proficiency" id="ID_PROFICIENCY_TOOL_BREWERS_SUPPLIES" />
+    </rules>
+  </element>
+
+  <element name="Post Sbornia" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_POST_SBORNIA">
+    <description>
+      <p>Dal livello 6, quando bevi una bevanda alcolica puoi usare una reazione per perdere un livello di affaticamento. Usi questo tratto una volta per riposo lungo.</p>
+    </description>
+    <sheet action="Reazione" usage="1/Riposo Lungo">
+      <description>Bevendo alcolici: perdi un livello di affaticamento.</description>
+    </sheet>
+  </element>
+
+  <element name="Brutta Bevuta" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_BRUTTA_BEVUTA">
+    <description>
+      <p>Dal livello 11, quando consumi alcol puoi usare una reazione e spendere 5 Punti Coraggio per entrare in uno stato di frenesia alcolica per un minuto. Guadagni:</p>
+      <ul>
+        <li>Quando utilizzi Gancio Largo, non guadagni svantaggio ai tuoi tiri per colpire con arma</li>
+        <li>Una reazione speciale, utilizzabile ogni turno, per effettuare un attacco di opportunità (non puoi usare la reazione normale nello stesso turno in cui usi questa reazione speciale)</li>
+        <li>Ignori gli effetti dell'affaticamento</li>
+      </ul>
+    </description>
+    <sheet display="false">
+      <description>Frenesia alcolica: Gancio Largo senza svantaggio, reazione speciale per attacchi di opportunità, ignori l'affaticamento.</description>
+    </sheet>
+  </element>
+
+  <element name="Minotauro in una Cristalleria" type="Archetype Feature" source="Homebrew" id="ID_CUSTOM_ARCHETYPE_FEATURE_WHISKEY_MINOTAURO_IN_UNA_CRISTALLERIA">
+    <description>
+      <p>Dal livello 17, in aggiunta a Brutta Bevuta guadagni: resistenza ai danni taglienti, perforanti e contundenti; vantaggio sui tiri che aggiungono il tuo modificatore di Forza; puoi muoverti attraverso altre creature, usando la reazione per spingere quelle più grandi o più piccole di te quando lo fai.</p>
+    </description>
+    <sheet display="false">
+      <description>Con Brutta Bevuta: resistenza fisica, vantaggio sui tiri di Forza, movimento attraverso altre creature con spinta.</description>
+    </sheet>
+  </element>
+
+</elements>
